@@ -7,6 +7,12 @@
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+> **在线服务 / Paid support** — Prefer a done-for-you audit? StackPulse Lab offers a fixed-scope
+> [CI secrets + cron/systemd health package](https://github.com/stackpulse-lab/stackpulse-lab/tree/main/offers/ci-secrets-cron-health):
+> the self-serve `quickcheck` is free, a light audit starts at 499 CNY. The tool itself stays MIT,
+> zero-dependency and offline.
+> 中文：需要人工落地？可参考同一[交付包](https://github.com/stackpulse-lab/stackpulse-lab/tree/main/offers/ci-secrets-cron-health)，自助体检免费。
+
 CronPulse is a zero-dependency command line tool that explains cron
 expressions, previews the next run times, and catches schedules that will
 **never fire**. It is built for operators who would rather find a typo on a
