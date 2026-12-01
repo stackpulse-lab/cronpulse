@@ -1,5 +1,8 @@
 # CronPulse
 
+
+> **Online Cron/systemd DST Checker & Heartbeat Monitor / 在线体检与心跳监控**：Try [PulseWatch](https://hook.kogasa.xyz) (zero-login, powered by `cronpulse-cli`).
+
 **Read your cron schedule before your cron schedule reads you.**
 
 [![CI](https://github.com/stackpulse-lab/cronpulse/actions/workflows/ci.yml/badge.svg)](https://github.com/stackpulse-lab/cronpulse/actions/workflows/ci.yml)
