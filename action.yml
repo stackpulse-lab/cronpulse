@@ -1,0 +1,99 @@
+name: "CronPulse Schedule Guard"
+description: "Zero-dependency CI guard for crontab & systemd timer drift, DST traps, never-firing schedules, and Quartz dialect errors."
+author: "StackPulse Lab"
+branding:
+  icon: "clock"
+  color: "blue"
+
+inputs:
+  mode:
+    description: "Check mode: drift (crontab), timer-drift (systemd *.timer), or check (single expression)."
+    required: false
+    default: "drift"
+  path:
+    description: "Path to crontab file (for drift) or *.timer file/directory (for timer-drift)."
+    required: false
+    default: ""
+  expect:
+    description: "Path to expected JSON manifest (required for drift and timer-drift)."
+    required: false
+    default: ""
+  expression:
+    description: "5-field cron expression (required when mode=check)."
+    required: false
+    default: ""
+  tz:
+    description: "Optional IANA timezone for mode=check (e.g. America/New_York)."
+    required: false
+    default: ""
+  system:
+    description: "Set to 'true' for system crontabs with a user column (/etc/crontab, /etc/cron.d)."
+    required: false
+    default: "false"
+  allow-relative:
+    description: "Set to 'true' to skip relative systemd timers (OnBootSec=/OnUnitActiveSec=) in timer-drift."
+    required: false
+    default: "false"
+  json:
+    description: "Set to 'true' for JSON output."
+    required: false
+    default: "false"
+  fail-on-drift:
+    description: "Set to 'false' to report drift without failing the workflow step."
+    required: false
+    default: "true"
+
+outputs:
+  exit-code:
+    description: "Exit code returned by cronpulse (0 = clean, 2 = syntax/usage error, 3 = never fires, 4 = drift detected)."
+    value: ${{ steps.run.outputs.exit-code }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: run
+      shell: bash
+      env:
+        CP_MODE: ${{ inputs.mode }}
+        CP_PATH: ${{ inputs.path }}
+        CP_EXPECT: ${{ inputs.expect }}
+        CP_EXPR: ${{ inputs.expression }}
+        CP_TZ: ${{ inputs.tz }}
+        CP_SYSTEM: ${{ inputs.system }}
+        CP_ALLOW_REL: ${{ inputs.allow-relative }}
+        CP_JSON: ${{ inputs.json }}
+        CP_FAIL: ${{ inputs.fail-on-drift }}
+        PYTHONPATH: ${{ github.action_path }}/src
+      run: |
+        set +e
+        args=()
+        case "$CP_MODE" in
+          drift)
+            args=(drift --expect "$CP_EXPECT")
+            [ "$CP_SYSTEM" = "true" ] && args+=(--system)
+            [ "$CP_JSON" = "true" ] && args+=(--json)
+            args+=("$CP_PATH")
+            ;;
+          timer-drift)
+            args=(timer-drift --expect "$CP_EXPECT")
+            [ "$CP_ALLOW_REL" = "true" ] && args+=(--allow-relative)
+            [ "$CP_JSON" = "true" ] && args+=(--json)
+            args+=("$CP_PATH")
+            ;;
+          check)
+            args=(check "$CP_EXPR")
+            [ -n "$CP_TZ" ] && args+=(--tz "$CP_TZ")
+            [ "$CP_JSON" = "true" ] && args+=(--json)
+            ;;
+          *)
+            echo "::error::Unsupported cronpulse action mode: $CP_MODE"
+            exit 2
+            ;;
+        esac
+        python3 -m cronpulse "${args[@]}"
+        code=$?
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        if [ "$CP_FAIL" = "false" ] && [ "$code" -eq 4 ]; then
+          exit 0
+        fi
+        exit "$code"

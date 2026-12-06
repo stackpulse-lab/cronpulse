@@ -4,6 +4,12 @@ All notable changes to CronPulse are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.6.2] - 2026-12-06
+
+### Added
+- Composite GitHub Action (`action.yml`, **CronPulse Schedule Guard**) with zero third-party dependencies and Marketplace branding (`clock` / `blue`), supporting `drift`, `timer-drift`, and `check` modes.
+- Regression tests in `tests/test_action.py` validating action metadata and CLI invocation paths.
+
 ## [0.6.1] - 2026-11-26
 
 ### Changed

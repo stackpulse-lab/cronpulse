@@ -534,3 +534,13 @@ python run_tests.py     # 仅用标准库 unittest
 ```
 
 设计约束：零第三方依赖、不联网、不落盘、输出确定。MIT 许可。
+
+### GitHub Actions (`CronPulse Schedule Guard`)
+
+```yaml
+- uses: stackpulse-lab/cronpulse@v0.6.2
+  with:
+    mode: drift
+    path: deploy/crontab
+    expect: deploy/cron-manifest.json
+```
