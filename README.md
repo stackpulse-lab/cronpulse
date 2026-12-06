@@ -6,6 +6,7 @@
 **Read your cron schedule before your cron schedule reads you.**
 
 [![CI](https://github.com/stackpulse-lab/cronpulse/actions/workflows/ci.yml/badge.svg)](https://github.com/stackpulse-lab/cronpulse/actions/workflows/ci.yml)
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-CronPulse%20Schedule%20Guard-blue?logo=github)](https://github.com/marketplace/actions/cronpulse-schedule-guard)
 [![PyPI](https://img.shields.io/pypi/v/cronpulse-cli?logo=pypi&logoColor=white)](https://pypi.org/project/cronpulse-cli/)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
