@@ -9,6 +9,7 @@
 [![PyPI](https://img.shields.io/pypi/v/cronpulse-cli?logo=pypi&logoColor=white)](https://pypi.org/project/cronpulse-cli/)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[Changelog](CHANGELOG.md)
 
 > **在线服务 / Paid support** — Prefer a done-for-you audit? StackPulse Lab offers a fixed-scope
 > [CI secrets + cron/systemd health package](https://github.com/stackpulse-lab/stackpulse-lab/tree/main/offers/ci-secrets-cron-health):
