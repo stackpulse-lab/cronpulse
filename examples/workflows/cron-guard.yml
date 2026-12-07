@@ -1,0 +1,33 @@
+# Copy this file to .github/workflows/cron-guard.yml in your own repository.
+# It uses the examples shipped with CronPulse; replace the paths with your
+# deploy/crontab and deploy/systemd inventories.
+name: CronPulse schedule guard
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  crontab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: stackpulse-lab/cronpulse@v0.6.2
+        with:
+          mode: drift
+          path: examples/crontab
+          expect: examples/cron-manifest.json
+
+  systemd-timers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: stackpulse-lab/cronpulse@v0.6.2
+        with:
+          mode: timer-drift
+          path: examples/systemd
+          expect: examples/timers.json

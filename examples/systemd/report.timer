@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekday report
+
+[Timer]
+OnCalendar=Mon..Fri 09:00
+OnCalendar=Fri 18:00
+Unit=report.service
+
+[Install]
+WantedBy=timers.target

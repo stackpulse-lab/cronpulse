@@ -1,0 +1,6 @@
+{
+  "timers": [
+    {"name": "backup.timer", "calendar": "daily", "service": "backup.service"},
+    {"name": "report.timer", "calendars": ["Mon..Fri 09:00", "Fri 18:00"], "service": "report.service"}
+  ]
+}

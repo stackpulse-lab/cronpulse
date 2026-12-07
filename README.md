@@ -307,6 +307,42 @@ gate on it.
   leap-year cycle (e.g. `0 0 29 2 *` is correctly reported as firing next on
   2028-02-29).
 
+## GitHub Actions (`CronPulse Schedule Guard`)
+
+The Marketplace action runs the same checks in CI. Check out the repository
+first, because the action reads the crontab and manifest from the workspace:
+
+```yaml
+name: CronPulse schedule guard
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  crontab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: stackpulse-lab/cronpulse@v0.6.2
+        with:
+          mode: drift
+          path: deploy/crontab
+          expect: deploy/cron-manifest.json
+```
+
+`mode` also accepts `timer-drift` (systemd `*.timer` inventories) and `check`
+(one expression). Exit `4` fails the step; `fail-on-drift: false` downgrades
+only drift, while exit `2` (bad input) and `3` (never fires) still fail.
+
+Full input table, a systemd timer workflow, manifest examples and a
+troubleshooting FAQ: [`docs/github-action.md`](docs/github-action.md).
+Runnable examples live in `examples/`:
+
+```console
+python3 -m cronpulse drift examples/crontab --expect examples/cron-manifest.json
+python3 -m cronpulse timer-drift examples/systemd --expect examples/timers.json
+```
+
 ## Development
 
 ```console
@@ -538,10 +574,35 @@ python run_tests.py     # 仅用标准库 unittest
 
 ### GitHub Actions (`CronPulse Schedule Guard`)
 
+Marketplace Action 跑的是同一套检查。**必须先 checkout 仓库**，否则 action
+读不到工作区里的 crontab 与清单文件，会以退出码 `2` 失败：
+
 ```yaml
-- uses: stackpulse-lab/cronpulse@v0.6.2
-  with:
-    mode: drift
-    path: deploy/crontab
-    expect: deploy/cron-manifest.json
+name: CronPulse schedule guard
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  crontab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: stackpulse-lab/cronpulse@v0.6.2
+        with:
+          mode: drift
+          path: deploy/crontab
+          expect: deploy/cron-manifest.json
+```
+
+`mode` 还支持 `timer-drift`（systemd `*.timer` 清单）与 `check`（单条表达式）。
+`fail-on-drift: false` 只把退出码 `4`（漂移）降级为通过；退出码 `2`（输入非法）
+与 `3`（永不触发）仍会失败，避免把配置错误静音。
+
+完整输入表、systemd timer 工作流、清单样例与排障 FAQ 见
+[`docs/github-action.md`](docs/github-action.md)；可直接运行的示例在 `examples/`：
+
+```console
+python3 -m cronpulse drift examples/crontab --expect examples/cron-manifest.json
+python3 -m cronpulse timer-drift examples/systemd --expect examples/timers.json
 ```

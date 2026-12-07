@@ -1,0 +1,9 @@
+[Unit]
+Description=Nightly backup
+
+[Timer]
+OnCalendar=daily
+Unit=backup.service
+
+[Install]
+WantedBy=timers.target

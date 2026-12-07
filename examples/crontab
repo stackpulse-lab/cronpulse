@@ -1,0 +1,9 @@
+# Example crontab used by docs/github-action.md.
+# Compare it with examples/cron-manifest.json:
+#   python3 -m cronpulse drift examples/crontab --expect examples/cron-manifest.json
+SHELL=/bin/bash
+CRON_TZ=UTC
+
+0 3 * * *   /usr/local/bin/backup.sh
+*/15 * * * * /usr/local/bin/collect-metrics.sh
+30 6 * * 1  /usr/local/bin/weekly-report.sh

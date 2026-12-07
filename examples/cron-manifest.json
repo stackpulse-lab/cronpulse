@@ -1,0 +1,5 @@
+[
+  {"schedule": "0 3 * * *", "command": "/usr/local/bin/backup.sh"},
+  {"schedule": "*/15 * * * *", "command": "/usr/local/bin/collect-metrics.sh"},
+  {"schedule": "30 6 * * 1", "command": "/usr/local/bin/weekly-report.sh"}
+]
